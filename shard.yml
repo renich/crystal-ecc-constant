@@ -1,16 +1,19 @@
 name: crystal-ecc-constant
 version: 0.2.2
+description: >-
+  Constant-time Ed25519, Ed25519ph, X25519 ECDH, and BLAKE2b KDF for Crystal
+  backed by libsodium guarded memory and page protection.
 
 authors:
-  - Rénich Bon Ćirić <renich@woralelandia.com>
+  - Rénich Bon Ćirić <renich@evalinux.com>
 
-crystal: '>= 1.21.0'
-
+crystal: ">= 1.21.0"
 license: GPL-3.0-or-later
 
 development_dependencies:
   ameba:
     github: crystal-ameba/ameba
-    branch: master
+    version: ~> 1.7.0
   flaw:
     github: kdairatchi/flaw
+    version: ~> 0.1.0

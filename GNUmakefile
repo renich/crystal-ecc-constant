@@ -36,8 +36,8 @@ $(AMEBA): | bin
 	$(CRYSTAL) build lib/ameba/src/cli.cr -o $@
 
 $(FLAW): | bin
-	@if [ ! -f lib/flaw/src/cli.cr ]; then $(SHARDS) install; rm -f shard.lock; fi
-	$(CRYSTAL) build lib/flaw/src/cli.cr -o $@
+	@if [ ! -f lib/flaw/src/main.cr ]; then $(SHARDS) install; rm -f shard.lock; fi
+	$(CRYSTAL) build lib/flaw/src/main.cr -o $@
 
 test: ## Run Crystal test suite
 	$(CRYSTAL) spec
