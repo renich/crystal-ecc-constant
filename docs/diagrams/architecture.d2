@@ -3,7 +3,7 @@ direction: down
 vars: {
   d2-config: {
     layout-engine: dagre
-    theme-id: 4
+    theme: 4
     pad: 40
   }
 }
@@ -38,28 +38,16 @@ classes: {
       bold: true
     }
   }
-  phase2_node: {
-    shape: rectangle
-    style: {
-      stroke: "#6B46C1"
-      stroke-width: 2
-      stroke-dash: 3
-      border-radius: 6
-      fill: "#FAF5FF"
-      font-color: "#44337A"
-      bold: true
-    }
-  }
 }
 
 crystal_tier: "Crystal::Ecc::Constant Reference Layer" {
   class: tier
 
-  sodium_init: "Sodium.init & constant_time_equal?\nAtomic(Bool) + Sync::Mutex\n[FUNC-004] [FUNC-005] [TECH-004]" {
+  sodium_init: "Sodium.init, constant_time_equal? & memzero\nAtomic Bool + Sync::Mutex + sodium_memzero\n[FUNC-004] [FUNC-005] [FUNC-009] [TECH-004] [TECH-009]" {
     class: module_node
   }
 
-  secure_buffer: "SecureBuffer & PrivateKeyPointer\nsodium_malloc + sodium_mprotect_readonly\nsodium_memzero + sodium_free under Sync::Mutex\n[FUNC-001] [TECH-001]" {
+  secure_buffer: "SecureBuffer & PrivateKeyPointer\nsodium_malloc + sodium_mprotect_readonly + #clone_guarded\nsodium_memzero + sodium_free under Sync::Mutex\n[FUNC-001] [FUNC-009] [TECH-001] [TECH-009]" {
     class: module_node
   }
 
@@ -71,15 +59,15 @@ crystal_tier: "Crystal::Ecc::Constant Reference Layer" {
     class: module_node
   }
 
-  shared_secret: "SharedSecret#consume\nBlock-Scoped Read-Only Slice\nImmediate Auto-Disposal\n[FUNC-003] [TECH-003]" {
+  shared_secret: "SharedSecret\n#consume, #consume_guarded, #to_secure_buffer\nSingle-Use Guarded Transfer & Auto-Disposal\n[FUNC-003] [FUNC-009] [TECH-003] [TECH-009]" {
     class: module_node
   }
 
-  ed25519ph: "Ed25519PhStream (v0.2.2)\ncrypto_sign_ed25519ph_state in Guarded Memory\nMulti-Part Large Payload Signing\n[FUNC-006] [TECH-006]" {
+  ed25519ph: "Ed25519PhStream: v0.2.2\ncrypto_sign_ed25519ph_state in Guarded Memory\nMulti-Part Large Payload Signing\n[FUNC-006] [TECH-006]" {
     class: module_node
   }
 
-  kdf: "Kdf.derive_subkey & Wycheproof Suite (v0.2.2)\ncrypto_kdf_derive_from_key -> SecureBuffer\nRFC 7748 & Wycheproof Edge-Case Vectors\n[FUNC-007] [TECH-007]" {
+  kdf: "Kdf.derive_subkey & Wycheproof Suite: v0.2.2\ncrypto_kdf_derive_from_key -> SecureBuffer\nRFC 7748 & Wycheproof Edge-Case Vectors\n[FUNC-007] [TECH-007]" {
     class: module_node
   }
 
@@ -87,6 +75,7 @@ crystal_tier: "Crystal::Ecc::Constant Reference Layer" {
   secure_buffer -> ed25519: "64-Byte Guarded Secret Key"
   secure_buffer -> x25519: "32-Byte Guarded Scalar"
   x25519 -> shared_secret: "crypto_scalarmult Output"
+  shared_secret -> secure_buffer: "Zero-GC Guarded Handoff"
   secure_buffer -> ed25519ph: "208-Byte Guarded Streaming State"
   secure_buffer -> kdf: "32-Byte Guarded Master Key & Subkeys"
 }
@@ -94,7 +83,7 @@ crystal_tier: "Crystal::Ecc::Constant Reference Layer" {
 native_tier: "libsodium Native Guarded Memory Arena" {
   class: tier
 
-  arena: "libsodium C ABI & Virtual Memory Protection\nmlock + Guard Pages + mprotect READONLY/READWRITE\n[TECH-001] [TECH-005]" {
+  arena: "libsodium C ABI & Virtual Memory Protection\nmlock + Guard Pages + mprotect READONLY/READWRITE\n[TECH-001] [TECH-005] [TECH-009]" {
     class: secure_arena
   }
 }

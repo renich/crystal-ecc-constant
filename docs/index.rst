@@ -20,10 +20,10 @@ Documentation Architecture
      - Strategic vision, cryptographic security goals, and user personas.
      - :doc:`Business Specifications <business/spec>`
    * - **Functional Specifications**
-     - Requirements ``[FUNC-001]`` through ``[FUNC-007]``, behavioral contracts, and interfaces.
+     - Requirements ``[FUNC-001]`` through ``[FUNC-009]``, behavioral contracts, and interfaces.
      - :doc:`Functional Specifications <functional/spec>`
    * - **Technical Architecture**
-     - Specifications ``[TECH-001]`` through ``[TECH-007]``, memory isolation model, threat model, and release strategy.
+     - Specifications ``[TECH-001]`` through ``[TECH-009]``, memory isolation model, threat model, and release strategy.
      - :doc:`Technical Architecture <technical/spec>`
    * - **Architecture Decisions**
      - Immutable Architecture Decision Records and trade-off analyses.
