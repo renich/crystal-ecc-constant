@@ -10,6 +10,26 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 [Unreleased]
 ============
 
+[0.2.3] - 2026-12-13
+====================
+
+.. rubric:: Added
+
+- Added ``PrivateKeyPointer#clone_guarded`` for direct guarded-page duplication without Crystal GC-heap staging, fulfilling ``[FUNC-009]`` and ``[TECH-009]``.
+- Added ``SharedSecret#to_secure_buffer`` and ``SharedSecret#consume_guarded`` for single-use guarded ownership transfer with deterministic disposal on normal and exception exit paths.
+- Added ``Sodium.memzero`` with empty-slice no-op and read-only slice rejection semantics.
+- Added ``make pages`` Sphinx ``dirhtml`` and Crystal API portal assembly with ``html_copy_source = False`` and Phase 3 specs, ``ADR-003``, roadmap, and D2 diagrams, fulfilling ``[FUNC-008]`` and ``[TECH-008]``.
+
+.. rubric:: Changed
+
+- Pinned ``.gitlab-ci.yml`` to ``crystallang/crystal:1.22.3-alpine`` and deployed rendered HTML via ``make pages``.
+- Standardized ``GNUmakefile`` to GNU Coding Standards with build-only default ``make``, separated ``check``/``lint``/``doc-check`` targets, and POSIX ``/bin/sh`` in ``docs/GNUmakefile``.
+- Updated ``shard.yml`` development dependencies to ``ameba ~> 1.7.0`` and ``flaw ~> 0.1.0``.
+
+.. rubric:: Fixed
+
+- Fixed ``bin/flaw`` build entrypoint in ``GNUmakefile`` to ``lib/flaw/src/main.cr`` and restored ``crystal docs`` namespace emission in ``src/crystal-ecc-constant.cr``.
+
 [0.2.2] - 2026-10-18
 ====================
 

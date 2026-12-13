@@ -1,5 +1,5 @@
 name: crystal-ecc-constant
-version: 0.2.2
+version: 0.2.3
 description: >-
   Constant-time Ed25519, Ed25519ph, X25519 ECDH, and BLAKE2b KDF for Crystal
   backed by libsodium guarded memory and page protection.

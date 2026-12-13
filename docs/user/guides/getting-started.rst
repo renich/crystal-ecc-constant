@@ -12,7 +12,7 @@ Ensure ``libsodium`` development headers are installed on your system (for examp
    dependencies:
      crystal-ecc-constant:
        gitlab: renich/crystal-ecc-constant
-       version: ~> 0.2.2
+       version: ~> 0.2.3
 
 Install dependencies:
 

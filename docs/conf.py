@@ -4,7 +4,7 @@
 project = 'crystal-ecc-constant'
 copyright = '2026, Rénich Bon Ćirić (Copyleft)'
 author = 'Rénich Bon Ćirić'
-release = '0.2.2'
+release = '0.2.3'
 
 extensions = [
     'sphinx.ext.autodoc',

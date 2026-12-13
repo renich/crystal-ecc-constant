@@ -49,7 +49,7 @@ Add `crystal-ecc-constant` to your application's `shard.yml`:
 dependencies:
   crystal-ecc-constant:
     gitlab: renich/crystal-ecc-constant
-    version: ~> 0.2.2
+    version: ~> 0.2.3
 ```
 
 Then install the shard (ensure `libsodium-devel` is installed on your host):

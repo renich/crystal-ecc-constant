@@ -5,7 +5,7 @@ module Crystal
     # Constant-time Elliptic Curve Cryptography backed by libsodium secure memory.
     module Constant
       # The current library version.
-      VERSION = "0.2.2"
+      VERSION = "0.2.3"
     end
   end
 end
