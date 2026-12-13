@@ -19,3 +19,4 @@ html_theme = 'sphinx_rtd_theme'
 html_static_path = []
 html_title = 'Crystal ECC Constant Documentation'
 html_show_sourcelink = False
+html_copy_source = False

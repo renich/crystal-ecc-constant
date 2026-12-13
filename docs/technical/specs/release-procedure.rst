@@ -64,11 +64,13 @@ Step-by-Step Release Execution Playbook
 Step 1: Local Quality Assurance and Spec Verification
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Execute the full test suite, documentation lint gates, and compiled Pages portal assembly locally:
+Execute the build check, static analyzers, spec test suite, documentation lint gates, and compiled Pages portal assembly locally:
 
 .. code-block:: bash
 
-   make all
+   make
+   make lint
+   make check
    make doc-check
    make pages
 
@@ -105,4 +107,4 @@ Push the release commit and tag to the remote GitLab repository:
 Step 5: Automated GitLab CI Release Trigger
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Pushing to the default branch or a release tag triggers the GitLab CI pipeline in ``.gitlab-ci.yml`` on ``crystallang/crystal:1.22.3-alpine``, which executes ``make all`` in the ``test`` stage and executes ``make pages`` in the ``pages`` stage to publish the compiled Sphinx and Crystal API documentation portal to GitLab Pages.
+Pushing to the default branch or a release tag triggers the GitLab CI pipeline in ``.gitlab-ci.yml`` on ``crystallang/crystal:1.22.3-alpine``, which executes ``make all lint check doc-check`` in the ``test`` stage and executes ``make pages`` in the ``pages`` stage to publish the compiled Sphinx and Crystal API documentation portal to GitLab Pages.

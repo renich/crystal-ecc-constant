@@ -6,7 +6,7 @@ Timeline and Objectives
 -----------------------
 
 * **Target Release**: ``v0.2.3``
-* **Status**: Planned
+* **Status**: Completed
 * **Objective**: Pin continuous integration to ``crystallang/crystal:1.22.3-alpine`` on Alpine Linux, assemble compiled Sphinx ``dirhtml`` and Crystal API documentation into ``public/`` via ``make pages`` with zero ``.rst`` or ``conf.py`` leakage and strict ``sphinx-build -W`` enforcement, and deliver zero-GC-staging guarded buffer cloning, ECDH ``SharedSecret`` to ``SecureBuffer`` transfer, and in-place caller slice zeroization via ``Sodium.memzero``.
 
 Phase 3 Dependency Graph
@@ -21,7 +21,7 @@ Milestone 3.1: Reproducible CI and Compiled Documentation Portal
 
 * **TASK-301: Alpine 1.22.3 CI Pinning and Compiled Sphinx Pages Assembly**
 
-  - **Status**: Planned, ``[ ]``
+  - **Status**: Completed, ``[x]``
   - **Fulfills**: ``[FUNC-008]``, ``[TECH-008]``
   - **Blocked By**: ``TASK-204`` from Phase 2 Completion
   - **Unblocks**: ``v0.2.3`` Release Gate
@@ -33,7 +33,7 @@ Milestone 3.2: Zero-GC-Staging Guarded Memory Cloning and Transfer
 
 * **TASK-302: Guarded Memory Cloning, SharedSecret Transfer, and Caller Slice Zeroization**
 
-  - **Status**: Planned, ``[ ]``
+  - **Status**: Completed, ``[x]``
   - **Fulfills**: ``[FUNC-009]``, ``[TECH-005]``, ``[TECH-009]``
   - **Blocked By**: ``TASK-204`` from Phase 2 Completion
   - **Unblocks**: ``v0.2.3`` Release Gate
@@ -47,4 +47,4 @@ Critical Path
 
 ``TASK-204 -> TASK-302 -> v0.2.3 Release Gate``
 
-Both Phase 3 tasks remain in ``Planned`` status awaiting Stage B Red TDD spec authoring and implementation.
+Both Phase 3 tasks are complete and verified under ``v0.2.3`` with zero dependency violations.

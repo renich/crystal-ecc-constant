@@ -68,6 +68,18 @@ module Crystal::Ecc::Constant
       end
     end
 
+    # Duplicates this guarded buffer directly into a fresh read-only guarded memory allocation
+    # without staging secret bytes on the Crystal garbage-collected heap.
+    def clone_guarded : PrivateKeyPointer
+      @mutex.synchronize do
+        raise SodiumError.new("Key has been disposed") if @disposed || @pointer.null?
+
+        PrivateKeyPointer.allocate(@size) do |dest_ptr|
+          @pointer.copy_to(dest_ptr, @size)
+        end
+      end
+    end
+
     # Returns the raw pointer if not disposed. Prefer `#with_pointer` for thread-safe FFI operations.
     def pointer : Pointer(UInt8)
       @mutex.synchronize do
@@ -164,10 +176,7 @@ module Crystal::Ecc::Constant
     # and frees the underlying secure memory before returning.
     def consume(& : Bytes -> T) : T forall T
       @mutex.synchronize do
-        raise SodiumError.new("Shared secret already consumed") if @consumed
-        raise SodiumError.new("Shared secret already disposed") if @disposed || @ptr.null?
-        @consumed = true
-
+        mark_consumed_unlocked!
         slice = Bytes.new(@ptr, @size, read_only: true)
         begin
           yield slice
@@ -180,14 +189,31 @@ module Crystal::Ecc::Constant
     # Copies the shared secret into a fresh byte slice, immediately wiping and freeing the secure memory.
     def consume : Bytes
       @mutex.synchronize do
-        raise SodiumError.new("Shared secret already consumed") if @consumed
-        raise SodiumError.new("Shared secret already disposed") if @disposed || @ptr.null?
-        @consumed = true
-
+        mark_consumed_unlocked!
         copy = Bytes.new(@size)
         Bytes.new(@ptr, @size, read_only: true).copy_to(copy)
         dispose_unlocked
         copy
+      end
+    end
+
+    # Transfers the shared secret directly into a fresh read-only `SecureBuffer` without GC-heap
+    # staging, deterministically wiping and disposing this `SharedSecret` before returning.
+    def to_secure_buffer : SecureBuffer
+      @mutex.synchronize do
+        mark_consumed_unlocked!
+        allocate_clone_unlocked
+      end
+    end
+
+    # Transfers the shared secret into a temporary read-only `SecureBuffer`, yields it to the
+    # block, and deterministically wipes and disposes both guarded buffers before returning.
+    def consume_guarded(& : SecureBuffer -> T) : T forall T
+      buffer = to_secure_buffer
+      begin
+        yield buffer
+      ensure
+        buffer.dispose
       end
     end
 
@@ -201,6 +227,20 @@ module Crystal::Ecc::Constant
     # Fallback finalizer that ensures secure memory is wiped if explicit disposal was omitted.
     def finalize : Nil
       dispose
+    end
+
+    private def mark_consumed_unlocked! : Nil
+      raise SodiumError.new("Shared secret already consumed") if @consumed
+      raise SodiumError.new("Shared secret already disposed") if @disposed || @ptr.null?
+      @consumed = true
+    end
+
+    private def allocate_clone_unlocked : SecureBuffer
+      SecureBuffer.allocate(@size) do |dest_ptr|
+        @ptr.copy_to(dest_ptr, @size)
+      end
+    ensure
+      dispose_unlocked
     end
 
     private def dispose_unlocked : Nil

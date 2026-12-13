@@ -19,17 +19,14 @@ BUILDDIR := build/dirhtml
 all: dirhtml
 
 # Build clean directory HTML documentation using Sphinx dirhtml builder
-dirhtml: $(BUILDDIR)/index.html
-
-$(BUILDDIR)/index.html: $(shell find . -maxdepth 3 -name '*.rst' -o -name '*.py' 2>/dev/null)
+dirhtml:
 	@echo "==> Building Sphinx documentation with dirhtml builder..."
-	$(SPHINXBUILD) -b dirhtml "$(SOURCEDIR)" "$(BUILDDIR)"
-	@touch $@
+	$(SPHINXBUILD) -W -b dirhtml "$(SOURCEDIR)" "$(BUILDDIR)"
 
 # Alternative standard single-directory HTML builder target
 html:
 	@echo "==> Building Sphinx documentation with html builder..."
-	$(SPHINXBUILD) -b html "$(SOURCEDIR)" "build/html"
+	$(SPHINXBUILD) -W -b html "$(SOURCEDIR)" "build/html"
 
 # Development live-reload server using sphinx-autobuild
 dev:

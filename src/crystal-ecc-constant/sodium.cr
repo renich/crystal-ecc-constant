@@ -54,5 +54,17 @@ module Crystal::Ecc::Constant
       ensure_initialized
       LibSodium.sodium_memcmp(a.to_unsafe, b.to_unsafe, a.size) == 0
     end
+
+    # Zeroes a mutable byte `slice` in place using `sodium_memzero`.
+    #
+    # Returns immediately as a no-op when `slice` is empty and raises `ArgumentError`
+    # when a non-empty `slice` is marked read-only.
+    def self.memzero(slice : Bytes) : Nil
+      return if slice.empty?
+      raise ArgumentError.new("Cannot zero read-only byte slice") if slice.read_only?
+
+      ensure_initialized
+      LibSodium.sodium_memzero(slice.to_unsafe.as(Void*), slice.size.to_u64)
+    end
   end
 end

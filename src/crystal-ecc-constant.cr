@@ -1,7 +1,13 @@
-# Constant-time Elliptic Curve Cryptography (Ed25519 and X25519) backed by libsodium secure memory.
-module Crystal::Ecc::Constant
-  # The current library version.
-  VERSION = "0.2.2"
+# Top-level Crystal namespace hosting `Crystal::Ecc::Constant`.
+module Crystal
+  # Elliptic curve cryptography namespace hosting `Crystal::Ecc::Constant`.
+  module Ecc
+    # Constant-time Elliptic Curve Cryptography backed by libsodium secure memory.
+    module Constant
+      # The current library version.
+      VERSION = "0.2.2"
+    end
+  end
 end
 
 require "./crystal-ecc-constant/lib_sodium"

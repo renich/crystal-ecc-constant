@@ -28,18 +28,6 @@ classes: {
       bold: true
     }
   }
-  planned_task: {
-    shape: rectangle
-    style: {
-      stroke: "#B7791F"
-      stroke-width: 2
-      stroke-dash: 3
-      border-radius: 6
-      fill: "#FFFFF0"
-      font-color: "#744210"
-      bold: true
-    }
-  }
   release_gate: {
     shape: diamond
     style: {
@@ -59,20 +47,20 @@ task204: "TASK-204: Phase 2 Vector Suite\nStatus: Completed\nv0.2.2 Baseline" {
 m3_1: "Milestone 3.1: Reproducible CI & Documentation Portal" {
   class: milestone_box
 
-  task301: "TASK-301: Alpine 1.22.3 CI & Compiled Pages Portal\nStatus: Planned\nFulfills [FUNC-008]\nImplements [TECH-008]" {
-    class: planned_task
+  task301: "TASK-301: Alpine 1.22.3 CI & Compiled Pages Portal\nStatus: Completed\nFulfills [FUNC-008]\nImplements [TECH-008]" {
+    class: done_task
   }
 }
 
 m3_2: "Milestone 3.2: Zero-GC Guarded Memory Hardening" {
   class: milestone_box
 
-  task302: "TASK-302: Guarded Cloning, Transfer & Sodium.memzero\nStatus: Planned\nFulfills [FUNC-009]\nImplements [TECH-005] [TECH-009]" {
-    class: planned_task
+  task302: "TASK-302: Guarded Cloning, Transfer & Sodium.memzero\nStatus: Completed\nFulfills [FUNC-009]\nImplements [TECH-005] [TECH-009]" {
+    class: done_task
   }
 }
 
-gate3: "Release v0.2.3 Gate\nStatus: Planned" {
+gate3: "Release v0.2.3 Gate\nStatus: Completed" {
   class: release_gate
 }
 

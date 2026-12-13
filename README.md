@@ -30,7 +30,7 @@
 
 ## Overview
 
-**crystal-ecc-constant** is a constant-time Elliptic Curve Cryptography shard for Crystal binding directly to `libsodium` for Ed25519 and Ed25519ph digital signatures, X25519 ECDH key agreement, and BLAKE2b guarded subkey derivation with complete garbage collector secret isolation. All private keys, streaming hash states, KDF subkeys, and unconsumed shared secrets reside exclusively inside `sodium_malloc` guarded memory with `mlock` pinning, surrounding canary and guard pages, `sodium_mprotect_readonly` page locks, `Sync::Mutex` FFI synchronization, and deterministic `sodium_memzero` wiping.
+**crystal-ecc-constant** exposes the `Crystal::Ecc::Constant` namespace, binding directly to `libsodium` for constant-time Ed25519 and Ed25519ph digital signatures, X25519 ECDH key agreement, and BLAKE2b guarded subkey derivation with complete garbage collector secret isolation. All private keys, streaming hash states, KDF subkeys, and unconsumed shared secrets reside exclusively inside `sodium_malloc` guarded memory with `mlock` pinning, surrounding canary and guard pages, `sodium_mprotect_readonly` page locks, `Sync::Mutex` FFI synchronization, and deterministic `sodium_memzero` wiping.
 
 ### Key Highlights
 
@@ -113,18 +113,25 @@ end
 
 ## Build System Targets
 
-The repository includes a comprehensive, standard `GNUmakefile`:
+The repository includes a GNU Coding Standards `GNUmakefile`:
 
 | Target | Description |
 | :--- | :--- |
-| `make all` | Runs static analysis (`lint`), documentation linting (`doc-check`), and the test suite (`test`) |
-| `make test` | Executes the spec test suite (`crystal spec`) |
-| `make lint` | Runs `crystal tool format --check`, Ameba static analysis, and Flaw SAST security scanner |
-| `make doc-check` | Lints all reStructuredText files using `crstlint` and `rstcheck` |
-| `make check` | Aggregates `lint`, `doc-check`, and `test` |
-| `make docs` | Generates Crystal API docs (`docs/technical/api`) and builds the Sphinx `dirhtml` portal (`docs/build/dirhtml`) |
-| `make deps` | Installs Shards dependencies and builds `bin/ameba` and `bin/flaw` |
-| `make clean` | Removes build artifacts and generated documentation |
+| `make` or `make all` | Type-checks library sources via `build` without running specs or linters |
+| `make build` | Compiles and type-checks `src/crystal-ecc-constant.cr` with `--no-codegen` |
+| `make check` | Runs the Crystal spec test suite per GNU standards |
+| `make test` | Convenience alias for `make check` |
+| `make lint` | Runs `crystal tool format --check`, `bin/ameba --all`, and `bin/flaw scan .` |
+| `make doc-check` | Validates reStructuredText files with `crstlint` and `rstcheck` |
+| `make format` | Formats Crystal source and spec files via `crystal tool format src spec` |
+| `make docs` | Generates Crystal API docs in `docs/technical/api` and Sphinx `dirhtml` in `docs/build/dirhtml` |
+| `make pages` | Assembles rendered Sphinx `dirhtml` and Crystal API HTML into `public/` |
+| `make install` | Installs documentation into `$(DESTDIR)$(docdir)` |
+| `make uninstall` | Removes installed documentation from `$(DESTDIR)$(docdir)` |
+| `make mostlyclean` | Removes generated documentation and intermediate caches while preserving `bin/` and `lib/` |
+| `make clean` | Removes built binaries and generated documentation while preserving `lib/` |
+| `make distclean` | Runs `clean` and removes `lib/`, `.shards/`, and `shard.lock` |
+| `make maintainer-clean` | Runs `distclean` and removes maintainer-regenerated artifacts |
 
 ---
 

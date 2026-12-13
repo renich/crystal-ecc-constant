@@ -19,17 +19,6 @@ classes: {
       bold: true
     }
   }
-  planned_phase: {
-    shape: step
-    style: {
-      stroke: "#B7791F"
-      stroke-width: 2
-      stroke-dash: 3
-      fill: "#FFFFF0"
-      font-color: "#744210"
-      bold: true
-    }
-  }
   audit_gate: {
     shape: diamond
     style: {
@@ -58,11 +47,11 @@ gate2: "Release v0.2.2 Audit & TASK-204\n30/30 Specs Passing\n0 Linter Findings"
   class: audit_gate
 }
 
-phase3: "Phase 3: CI Pinning & Guarded Memory Hardening: v0.2.3\nStatus: Planned\nFulfills [FUNC-008]..[FUNC-009]\nImplements [TECH-008]..[TECH-009]" {
-  class: planned_phase
+phase3: "Phase 3: CI Pinning & Guarded Memory Hardening: v0.2.3\nStatus: Completed\nFulfills [FUNC-008]..[FUNC-009]\nImplements [TECH-005], [TECH-008]..[TECH-009]" {
+  class: completed_phase
 }
 
-gate3: "Target v0.2.3 Gate\nStatus: Planned" {
+gate3: "Crucible Audit & v0.2.3 Gate\nStatus: Completed\n38/38 Specs Passing\n0 Linter Findings" {
   class: audit_gate
 }
 
@@ -70,4 +59,4 @@ phase1 -> gate1: "Verified v0.2.1"
 gate1 -> phase2: "TASK-105 Unblocks Phase 2"
 phase2 -> gate2: "Verified v0.2.2"
 gate2 -> phase3: "TASK-204 Unblocks Phase 3"
-phase3 -> gate3: "Target v0.2.3"
+phase3 -> gate3: "Verified v0.2.3"
